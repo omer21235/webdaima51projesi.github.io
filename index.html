@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Sitem + Google Arama</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #e8f0fe;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #1a73e8;
+            color: white;
+            padding: 20px 0;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+            border: none;
+            border-radius: 5px;
+            background-color: #ff9800;
+            color: white;
+        }
+
+        button:hover {
+            background-color: #e68900;
+        }
+
+        input[type="text"] {
+            padding: 10px;
+            width: 250px;
+            font-size: 16px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            margin-top: 20px;
+        }
+
+        #clickCounter {
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        #message {
+            font-size: 18px;
+            color: #333;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Hoşgeldin!</h1>
+        <p>Bu benim web sitem.</p>
+    </header>
+
+    <main>
+        <button id="clickBtn">Bana Tıkla!</button>
+        <p id="message"></p>
+        <p id="clickCounter">Tıklama sayısı: 0</p>
+
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder="Bir şey ara...">
+            <button id="searchBtn">Ara</button>
+        </div>
+    </main>
+
+    <script>
+        // Tıklama sayacı
+        let count = 0;
+        const clickBtn = document.getElementById("clickBtn");
+        const message = document.getElementById("message");
+        const counter = document.getElementById("clickCounter");
+
+        clickBtn.addEventListener("click", function() {
+            count++;
+            message.textContent = "Butona tıkladın! 🎉";
+            counter.textContent = "Tıklama sayısı: " + count;
+        });
+
+        // Google arama çubuğu
+        const searchBtn = document.getElementById("searchBtn");
+        const searchInput = document.getElementById("searchInput");
+
+        searchBtn.addEventListener("click", function() {
+            const query = searchInput.value.trim();
+            if(query) {
+                // Google'da arama yap, yeni sekmede aç
+                const url = "https://www.google.com/search?q=" + encodeURIComponent(query);
+                window.open(url, "_blank");
+            } else {
+                alert("Lütfen bir şey yaz!");
+            }
+        });
+
+        // Enter tuşuna basınca da arama yap
+        searchInput.addEventListener("keypress", function(e) {
+            if(e.key === "Enter") {
+                searchBtn.click();
+            }
+        });
+    </script>
+</body>
+</html>
